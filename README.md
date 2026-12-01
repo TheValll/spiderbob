@@ -82,7 +82,6 @@ I can now make a list of the hardware I'll need for the next steps:
 
 | Component                             | Reference                                                                                                                                                                                                                                                                                       |                       Price | Purchased? |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------: | ---------- |
-| **DESKTOP DEVELOPMENT**               |                                                                                                                                                                                                                                                                                                 |                             |            |
 | 18× Servomotors                       | [ROBOTIS Dynamixel XL430-W250-T](https://docs.robotis.com/docs/dxl/model_reference/x_series/xl_series/xl430-w250/)                                                                                                                                                                              |                     €320.00 | Yes        |
 | 1× Seven-port distribution PCB        | Custom 12 V / 20 A PCB with XT60 and screw-terminal inputs.                                                                                                                                                                                                                                     |                      €73.35 | Yes        |
 | 1× USB-to-TTL interface               | [ROBOTIS U2D2 — 902-0132-000](https://www.gotronic.fr/art-carte-de-programmation-u2d2-30363.htm)                                                                                                                                                                                                |                      €60.45 | Yes        |
@@ -97,7 +96,6 @@ I can now make a list of the hardware I'll need for the next steps:
 | 1× 3D printer                         | [Bambu Lab P2S Combo (with AMS 2 Pro)](https://eu.store.bambulab.com/products/p2s)                                                                                                                                                                                                              |                     €599.00 | Yes        |
 | Filament                              | Bambu Lab: 2 kg [PETG-CF](https://eu.store.bambulab.com/products/petg-cf), 2 kg [PETG Matte](https://eu.store.bambulab.com/collections/petg), 1 kg [TPU 95A HF](https://eu.store.bambulab.com/products/tpu-95a-hf), 1 kg [PLA Basic](https://eu.store.bambulab.com/products/pla-basic-filament) |                     €114.06 | Yes        |
 | 3× USB-C data cables, 10 Gbps         | [UGREEN USB-C to USB-C, 240 W](https://www.amazon.fr/dp/B0GZMCN439) — 1 m for the camera, 2 m for the U2D2 and the LiDAR.                                                                                                                                                                       |                      €33.47 | Yes        |
-| **ONBOARD HARDWARE**                  |                                                                                                                                                                                                                                                                                                 |                             |            |
 | 1× Onboard computer                   | [NVIDIA Jetson Orin Nano Super Developer Kit, 8 GB](https://fr.rs-online.com/web/p/modules-de-developpement-pour-processeurs/2647384), new or used.                                                                                                                                             |                   ~€450–500 | No         |
 | 1× NVMe SSD                           | M.2 2280, 256–512 GB, for Ubuntu and ROS 2.                                                                                                                                                                                                                                                     |                     ~€30–40 | No         |
 | 1× Battery                            | Custom 10.8 V pack (9 Sub-C NiMH or Li-ion 3S with BMS, ≤ 210 × 48 × 25 mm, XT60), quotes requested from French battery assemblers.                                                                                                                                                             |                    ~€50–100 | No         |
@@ -123,8 +121,6 @@ I can now make a list of the hardware I'll need for the next steps:
 
 #### Servo bus ports
 
-Port 1 of the custom PCB has no 12 V on its power pin: it is the U2D2 input (PC → USB → U2D2 → CN1). The six powered ports go to the legs. The PCB is mounted with its XT60 battery input towards the rear of the robot; the battery lead comes up from the bottom bay through a hole in the mid plate just behind it.
-
 | PCB port | Connected to | Servo IDs (coxa, femur, tibia) |  Cable |
 | -------- | ------------ | ------------------------------ | -----: |
 | CN1      | U2D2 (TTL)   | —                              | 100 mm |
@@ -134,8 +130,6 @@ Port 1 of the custom PCB has no 12 V on its power pin: it is the U2D2 input (PC 
 | CN5      | Front left   | 1, 2, 3                        | 300 mm |
 | CN6      | Middle left  | 4, 5, 6                        | 180 mm |
 | CN7      | Rear left    | 7, 8, 9                        | 180 mm |
-
-Servo settings, set one servo at a time in Dynamixel Wizard 2.0 before assembly: baud rate 1 Mbps, Return Delay Time 0, PWM Limit 752 (85 %), Min Voltage Limit 95 (9.5 V, for a 10.8 V NiMH pack), Shutdown 53. With a 9.6 V battery, use PWM Limit 885 and Min Voltage Limit 85 instead.
 
 ### 11/15/2026
 
@@ -274,11 +268,11 @@ Side view of one leg, femur and tibia limits (same for all six legs):
 
 After a few days, I've done a lot of things. I tried to find a way to get my 3D parts printed, but I didn't have any contacts for that and some places never answered, so I decided to buy my own printer and print my parts myself. That decision makes the project budget a lot higher, but most of the manufacturers quoted me around €1,300 for production. So I'm going to gain more experience in 3D printing by myself, and that will be very useful for other personal projects in the future. And I've wanted one for a long time.
 
-I also started to lay some foundations for the onboard system. I think I'll go with the best value option, the Jetson Orin Nano 8 GB, with a single battery split into two branches: one for the 18 servos and one, through a 19 V regulator, for the onboard computer.
+I also started to lay some foundations for the onboard system. I think I'll go with the best value option, the Jetson Orin Nano Super 8 GB, with a single battery split into two branches: one for the 18 servos and one, through a 19 V regulator, for the onboard computer.
 
 The project diagram should look like this:
 
-![Planned onboard setup: Jetson Orin Nano, battery split into a servo branch and a computer branch](schemas/schema6.png)
+![Planned onboard setup: Jetson Orin Nano Super, battery split into a servo branch and a computer branch](schemas/schema6.png)
 
 At the end of the day, I reshaped the robot prototype in Fusion with Claude Opus 5.5 to improve its weight and space, with the assumed onboard components:
 - Jetson Orin Nano Super 8 GB
@@ -294,7 +288,7 @@ I removed the top cover to save weight and improve accessibility:
 | Item | Mass |
 | --- | ---: |
 | Body: printed frame (plates, standoffs, LiDAR table, camera base), 6 coxa servos, PCB, U2D2, LiDAR, screws | 0.94 kg |
-| Jetson Orin Nano 8 GB developer kit (bare) | 0.17 kg |
+| Jetson Orin Nano Super 8 GB developer kit (bare) | 0.17 kg |
 | Battery: custom 9 × Sub-C NiMH pack, 10.8 V ~3000 mAh (estimate, the Matrix 5000 mAh was 0.77 kg) | ~0.55 kg |
 | Step-up converter: DFRobot DFR0946 (distributor weight) | 0.07 kg |
 | 6 legs: 12 servos, brackets, tibias with the print sole, TPU feet | 1.21 kg |

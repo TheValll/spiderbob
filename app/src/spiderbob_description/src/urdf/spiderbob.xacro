@@ -3,7 +3,7 @@
   <!-- Prototype v3 (modelisations/hexapode/v3): v2 open frame with a Matrix NiMH 10.8 V 5000 mAh large-type battery
        (205 x 48 x 25 mm, ~0.77 kg) in a longer bottom-plate cradle, bottom plate 4 mm thick (+1.5 mm underneath, not under the coxa brackets),
        and the Pololu U3V70A step-up moved beside it;
-       planned onboard parts (Jetson Orin Nano 8 GB, battery, step-up) in base_link.
+       planned onboard parts (Jetson Orin Nano Super 8 GB, battery, step-up) in base_link.
        base_link mesh, mass, inertia and collisions recomputed; legs, camera, joint origins and limits unchanged
        (256 mm bed variant: corner coxa axes at x = +-109.5 mm, plates 250 x 195 mm). -->
   <xacro:property name="package_name" value="spiderbob_description"/>
