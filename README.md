@@ -84,7 +84,7 @@ I can now make a list of the hardware I'll need for the next steps:
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------: | ---------- |
 | **DESKTOP DEVELOPMENT**                     |                                                                                                                    |                       |            |
 | 18× Servomotors                             | [ROBOTIS Dynamixel XL430-W250-T](https://docs.robotis.com/docs/dxl/model_reference/x_series/xl_series/xl430-w250/) |               €320.00 | Yes        |
-| 1× Seven-port distribution PCB              | Custom PCB — 12 V / 20 A, XT60 or screw-terminal input, 2 capacitors                                               |                €73.35 | Yes        |
+| 1× Seven-port distribution PCB              | Custom PCB — 12 V / 20 A, XT60 and screw-terminal inputs both fitted (the robot uses the XT60), 2 capacitors       |                €73.35 | Yes        |
 | 1× USB-to-TTL interface                     | [ROBOTIS U2D2 — 902-0132-000](https://www.gotronic.fr/art-carte-de-programmation-u2d2-30363.htm)                   |                €60.45 | Yes        |
 | 15× X3P JST–JST cables, 100 mm              | [MYBOTSHOP — DYNAMIXEL Cable X3P 100mm](https://www.mybotshop.de/DYNAMIXEL-Cable-X3P-100mm)                        |                €44.62 | Yes        |
 | 10× X3P JST–JST cables, 180 mm              | [MYBOTSHOP — DYNAMIXEL Cable X3P 180mm](https://www.mybotshop.de/?a=7380&lang=eng)                                 |                €39.83 | Yes        |
@@ -93,7 +93,7 @@ I can now make a list of the hardware I'll need for the next steps:
 | 1× RGB-D camera                             | [Intel RealSense D435i](https://www.realsenseai.com/products/depth-camera-d435i/)                                  |               €214.19 | Yes        |
 | 1× LiDAR, USB adapter                       | [SLAMTEC RPLIDAR C1 — GoTronic 38763](https://www.gotronic.fr/art-capteur-de-distance-rplidar-c1-38898.htm)        |                €83.90 | No         |
 | 18× Idler sets                              | [ROBOTIS HN11-I101 — MyBotShop](https://www.mybotshop.de/DYNAMIXEL-XL430-HN11-I101-Set_1)                          |               €125.10 | Yes        |
-| Screws and nuts (see the table below)       | vis-express.fr and Amazon — [Provisional screws and nuts](#provisional-screws-and-nuts)                           |                €57.72 | Yes        |
+| Screws and nuts (see the table below)       | vis-express.fr and Amazon — [Screws and nuts](#screws-and-nuts)                                                   |                €57.72 | Yes        |
 | 1× 3D printer                               | Bambu Lab P2S Combo (with AMS 2 Pro)                                                                               |               €599.00 | Yes        |
 | Filament                                    | Bambu Lab: 2 kg PETG-CF, 2 kg PETG Matte, 1 kg TPU 95A HF, 1 kg PLA Basic                                          |               €114.06 | Yes        |
 | 3× USB-C data cables, 10 Gbps                | [UGREEN USB-C to USB-C, 240 W](https://www.amazon.fr/dp/B0GZMCN439) — 1 m (camera), 2 × 2 m (U2D2, LiDAR)          |                €33.47 | Yes        |
@@ -102,20 +102,20 @@ I can now make a list of the hardware I'll need for the next steps:
 | **ONBOARD HARDWARE (assumptions)**          | **Power parts chosen, computer not chosen yet — estimated prices**                                                 |                       |            |
 | 1× Onboard computer                         | [NVIDIA Jetson Orin Nano Super Developer Kit, 8 GB](https://fr.rs-online.com/web/p/modules-de-developpement-pour-processeurs/2647384) — 8 GB, not 4 GB; NVIDIA raised prices in Aug. 2026 ($249 → $399) |            ~€450–500 | No         |
 | 1× NVMe SSD                                 | M.2 2280, 256–512 GB, for Ubuntu and ROS 2 instead of a microSD card                                               |              ~€30–40 | No         |
-| 1× Battery                                  | [Matrix High Output NiMH 10.8 V 5000 mAh, large type, large Tamiya — Evike](https://www.evike.com/products/29059/Matrix-High-Output-Large-Type-Airsoft-NiMH-Battery-Configuration-10.8V-5000mAh-Large-Tamiya/) — 9 Sub-C cells, 205 × 48 × 25 mm, ~0.77 kg, 50 A pulsed; ships from the USA | ~€35–65 + shipping and import | No         |
-| 1× Battery adapter                          | [LINSYRC large Tamiya ↔ XT60 adapters, both directions, ×4](https://www.amazon.fr/LINSYRC-Adaptateur-Connecteur-Femelle-Dynamite/dp/B09ZDD3SKT) — battery Tamiya to XT60 female |                   ~€9 | No         |
+| 1× Battery                                  | Custom pack, quotes requested from French assemblers (AllBatteries, Atoutpile, La Boîte à Piles, RDM Distribution, Auvergne Batteries): 9 high-drain Sub-C NiMH cells in one flat row, 10.8 V, ~3000 mAh, ≤ 210 × 48 × 25 mm, 10 A continuous / 15 A peak, 14 AWG lead with XT60 female; a Li-ion 3S pack with BMS is also being quoted. Fallback: [A2Pro AP-3300SC 9.6 V, 33 A — Scientific-MHD](https://www.scientific-mhd.eu/accu-nimh-pour-appareil-radiocommande-pack-96v-ap-3300sc-tamiya-z03n8332f-1513.html) (€54.37, in stock). The Matrix 10.8 V 5000 mAh (Evike, USA) was dropped: ~$70 shipping plus import | ~€50–100 | No         |
+| 1× Battery adapter                          | [LINSYRC large Tamiya ↔ XT60 adapters, both directions, ×4](https://www.amazon.fr/LINSYRC-Adaptateur-Connecteur-Femelle-Dynamite/dp/B09ZDD3SKT) — only needed if the battery has a Tamiya plug (not needed if the custom pack comes with XT60) |                   ~€9 | No         |
 | 1× Battery charger                          | [Gens Ace iMars S100](https://www.amazon.fr/GensAce-Balance-Chargeur-connecteur-batteries/dp/B0DKSC3ZKJ) — mains powered, 100 W, 10 A, NiMH 4–18 cells and LiPo/LiFe 2–6S, XT60 |                  ~€58 | No         |
 | 1× Main fuse and holder                     | [PNGKNYOCN XT60 extension with inline blade-fuse holder, 14 AWG, 0.3 m](https://www.amazon.fr/PNGKNYOCN-dextension-batterie-dalimentation-portable/dp/B0CGQZ1L4F) — right after the battery, 15 A blade (replaceable, 20 A if it blows during big moves) |                   ~€9 | No         |
 | 1× XT60 Y splitter                          | [XT60 Y, 1 male to 2 female, 12 AWG, ×2](https://www.amazon.fr/connecteurs-parall%C3%A8les-extension-r%C3%A9partiteur-multirotors/dp/B0BL6XLKCK) — servo branch and computer branch, after the main fuse |                  ~€13 | No         |
 | 1× Servo power switch                       | [OTOTEC XT60 toggle switch, 15 A](https://www.amazon.fr/Interrupteur-%C3%A9lectrique-avec-connecteur-XT60/dp/B0C7CB3H13) — between the splitter and the PCB, cuts the servos only (emergency stop); no LED, no standby drain |                  ~€15 | No         |
 | 1× Computer fuse and holder                 | Small inline fuse holder, 5 A fuse, on the computer branch                                                         |                   ~€5 | No         |
 | 1× Computer power switch                    | Small inline switch, ≥ 5 A, on the computer branch                                                                 |                   ~€5 | No         |
-| 1× Step-up converter                        | [Pololu U3V70A, 4.5–20 V adjustable boost — EXP-Tech](https://exp-tech.de/en/products/45-20v-fine-adjust-step-up-voltage-regulator-u3v70a), set to 19 V; 40.6 × 15.2 mm, 3.9 g, 2 × M2 holes; XT60 male pigtail (AMASS) soldered on VIN/GND |                 ~€22 | No         |
-| 1× Jetson power cable                       | 5.5 × 2.5 mm barrel plug pigtail, centre positive, soldered on the step-up VOUT/GND                                |                   ~€5 | No         |
+| 1× Step-up converter                        | [DFRobot DFR0946 buck-boost, 6–35 V in, 1–33 V out — Gotronic](https://www.gotronic.fr/art-regulateur-1-a-33-vcc-dfr0946-35165.htm), set to 19 V with the multimeter before plugging the Jetson; 5 A out / 7 A in max, 90 % at 12 V → 19 V / 2.5 A; 70 × 39 × 32 mm; screw terminals, no soldering; XT60 male pigtail screwed on the input; the v3 bottom plate mounts will be redrawn for it with the battery cradle |               €10.70 | No         |
+| 1× Jetson power cable                       | 5.5 × 2.5 mm male barrel plug with screw terminal, centre positive, wired to the converter output (no soldering)   |                   ~€5 | No         |
 | 1× Camera cable                             | USB-A to USB-C, USB 3, 20–30 cm (D435i → Jetson)                                                                   |                  ~€10 | No         |
 | 1× U2D2 cable                               | USB-A to USB-C, 20–30 cm (U2D2 → Jetson); the LiDAR uses its bundled cable                                         |                   ~€8 | No         |
-| **ONBOARD SUBTOTAL**                        |                                                                                                                    | **~€675–765 estimated** |            |
-| **PROVISIONAL TOTAL**                       | **Excluding shipping**                                                                                             | **~€2,505–2,595 estimated** |            |
+| **ONBOARD SUBTOTAL**                        | Battery counted at ~€50–100 until the quotes arrive                                                                 | **~€678–788 estimated** |            |
+| **PROVISIONAL TOTAL**                       | **Excluding shipping**                                                                                             | **~€2,506–2,616 estimated** |            |
 
 #### Dimensions and 3D Models
 
@@ -131,15 +131,17 @@ I can now make a list of the hardware I'll need for the next steps:
 
 Port 1 of the custom PCB has no 12 V on its power pin: it is the U2D2 input (PC → USB → U2D2 → CN1). The six powered ports go to the legs. The PCB is mounted with its XT60 battery input towards the rear of the robot; the battery lead comes up from the bottom bay through a hole in the mid plate just behind it.
 
-| PCB port | Connected to |  Cable |
-| -------- | ------------ | -----: |
-| CN1      | U2D2 (TTL)   | 100 mm |
-| CN2      | Rear right   | 180 mm |
-| CN3      | Middle right | 180 mm |
-| CN4      | Front right  | 300 mm |
-| CN5      | Front left   | 300 mm |
-| CN6      | Middle left  | 180 mm |
-| CN7      | Rear left    | 180 mm |
+| PCB port | Connected to | Servo IDs (coxa, femur, tibia) |  Cable |
+| -------- | ------------ | ------------------------------ | -----: |
+| CN1      | U2D2 (TTL)   | —                              | 100 mm |
+| CN2      | Rear right   | 10, 11, 12                     | 180 mm |
+| CN3      | Middle right | 13, 14, 15                     | 180 mm |
+| CN4      | Front right  | 16, 17, 18                     | 300 mm |
+| CN5      | Front left   | 1, 2, 3                        | 300 mm |
+| CN6      | Middle left  | 4, 5, 6                        | 180 mm |
+| CN7      | Rear left    | 7, 8, 9                        | 180 mm |
+
+Servo settings, set one servo at a time in Dynamixel Wizard 2.0 before assembly: baud rate 1 Mbps, Return Delay Time 0, PWM Limit 752 (85 %), Min Voltage Limit 95 (9.5 V, for a 10.8 V NiMH pack), Shutdown 53. With a 9.6 V battery, use PWM Limit 885 and Min Voltage Limit 85 instead.
 
 ### 11/15/2026
 
@@ -165,7 +167,7 @@ With this 3D prototype, I have 10 unique parts to print. The goal of this step i
 | ------------- | -------: | -------- |
 | Bottom plate  |        1 | PETG     |
 | Mid plate     |        1 | PETG     |
-| Cover         |        1 | PETG     |
+| LiDAR bridge  |        1 | PETG     |
 | Camera base   |        1 | PETG     |
 | Camera cradle |        1 | PETG     |
 | Standoff      |        8 | PETG     |
@@ -182,7 +184,7 @@ Test samples for the first print order, with one complete leg (STL in `modelisat
 | Nut traps      | PETG     | M3 nut in hex traps of 5.6, 5.7 and 5.8 mm (1, 2 and 3 marks): keep the best |
 | LiDAR template | PETG     | LiDAR pocket and its 4 holes on the 43 × 43 mm square                        |
 
-#### Provisional screws and nuts
+#### Screws and nuts
 
 | Type | Quantity | Reference | Price |
 | --- | ---: | --- | ---: |
@@ -194,8 +196,8 @@ Test samples for the first print order, with one complete leg (STL in `modelisat
 | M3 × 12 | 4 | [vis-express, A2, ×10](https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36731-2616466-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x12-filetage-total.html) | €4.44 |
 | M3 × 16 | 2 | [vis-express, A2, ×10](https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/19604-2603864-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x16-filetage-total.html) | €4.44 |
 | M3 × 45 | 8 | [vis-express, A4, ×10](https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a4-din-912-iso-4762/56531-2541662-vis-metaux-chc-btr-m3x45-filetee-sur-17-cle-de-25-hc25-inox-a4.html) | €10.14 |
-| M3 hex nut | 14 | [vis-express, A2, ×30](https://www.vis-express.fr/ecrou-hexagonal-hu-din-934-iso-4032-inox-a2/36813-2517464-ecrou-hexagonal-hu-m3-inox-a2-wax-lubrifie.html) | €1.44 |
-| M3 nylon-insert nut | 2 | [vis-express, zinc-plated, ×10](https://www.vis-express.fr/ecrou-frein-din-985-din-985vs4325/31289-2446328-ecrou-frein-m3-acier-zingue.html) | €1.20 |
+| M3 hex nut, DIN 934 (LiDAR bridge, camera base) | 6 | [vis-express, A2, ×30](https://www.vis-express.fr/ecrou-hexagonal-hu-din-934-iso-4032-inox-a2/36813-2517464-ecrou-hexagonal-hu-m3-inox-a2-wax-lubrifie.html) | €1.44 |
+| M3 nylon-insert nut, DIN 985 (8 standoffs, camera pivot) | 10 | [vis-express, zinc-plated, ×10](https://www.vis-express.fr/ecrou-frein-din-985-din-985vs4325/31289-2446328-ecrou-frein-m3-acier-zingue.html) | €1.20 |
 | **Total, excluding shipping** |  |  | **€57.72** |
 
 #### Adjustable camera mount
@@ -299,20 +301,34 @@ I removed the top cover to save weight and improve accessibility:
 | --- | ---: |
 | Body: printed frame (plates, standoffs, LiDAR table, camera base), 6 coxa servos, PCB, U2D2, LiDAR, screws | 0.94 kg |
 | Jetson Orin Nano 8 GB developer kit (bare) | 0.17 kg |
-| Battery: Matrix NiMH 10.8 V 5000 mAh large type | 0.77 kg |
-| Step-up converter: Pololu U3V70A | 0.004 kg |
-| 6 legs: 12 servos, brackets, tibias, TPU feet | 1.19 kg |
+| Battery: custom 9 × Sub-C NiMH pack, 10.8 V ~3000 mAh (estimate, the Matrix 5000 mAh was 0.77 kg) | ~0.55 kg |
+| Step-up converter: DFRobot DFR0946 (distributor weight) | 0.07 kg |
+| 6 legs: 12 servos, brackets, tibias with the print sole, TPU feet | 1.21 kg |
 | Camera and cradle | 0.09 kg |
-| **Model total** | **3.17 kg** |
+| **Model total** | **3.03 kg** |
 | Servo cables, XT60 power wiring, fuses and switches (estimate) | ~0.1 kg |
-| **Estimated total** | **~3.3 kg** |
+| **Estimated total** | **~3.1 kg** |
 
 | Movement              | Max femur torque | % of the 85 % limit | Max current per leg |
 | --------------------- | ---------------: | ------------------: | ------------------: |
-| Standing              |         0.32 N·m |                25 % |              0.53 A |
-| Tripod walk           |         0.82 N·m |                65 % |              1.04 A |
-| Ripple walk           |         0.57 N·m |                45 % |              0.78 A |
-| Turn in place         |         0.81 N·m |                64 % |              1.03 A |
-| Climbing a 50 mm step |         0.61 N·m |                48 % |              1.12 A |
-| Getting up from lying |         0.55 N·m |                43 % |              1.10 A |
+| Standing              |         0.30 N·m |                24 % |              0.50 A |
+| Tripod walk           |         0.78 N·m |                62 % |              0.99 A |
+| Ripple walk           |         0.54 N·m |                43 % |              0.74 A |
+| Turn in place         |         0.77 N·m |                61 % |              0.98 A |
+| Climbing a 50 mm step |         0.58 N·m |                46 % |              1.06 A |
+| Getting up from lying |         0.52 N·m |                41 % |              1.04 A |
 
+### 12/01/2026
+
+This week, I contacted several battery companies to have a custom pack made; I'll go for a NiMH or a lithium solution.
+For the onboard computer, I'll look for a used Jetson Orin Nano Super 8 GB on Leboncoin or other websites, with a step-up converter.
+
+I finished printing all my parts. I need to wait for the 9 remaining Dynamixel servos to build the whole robot.
+
+I also need to rebuild my bottom plate for the battery, which is not decided yet.
+
+The power supply I bought was really bad: its voltage was too high and I broke 1 of my 5 PCBs because of it.
+
+I'm still waiting for my Dynamixel cables from MYBOTSHOP, not shipped yet.
+
+The next steps are to keep learning electronics with my courses, and SLAM with a certification.
