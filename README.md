@@ -7,6 +7,8 @@
 ## Table of Contents / Sommaire
 
 - [Goal of spiderbob](#goal-of-spiderbob)
+- [Environment Setup](#environment-setup)
+- [Commands](#commands)
 - [Logbook](#logbook)
 
 ---
@@ -14,6 +16,45 @@
 ## Goal of spiderbob
 
 - The main objective of spiderbob is to improve my skills in mobile robotics and AI following the [DeepSight-Nebula](https://github.com/TheValll/DeepSight-Nebula) project.
+
+---
+
+## Environment Setup
+
+The project runs on **macOS (Apple Silicon)** with a native **ROS 2 Jazzy** and **Rust** for the kinematics.
+The ROS 2 install must include the Rust message bindings (`rosidl_generator_rs`).
+
+```zsh
+brew install rust git-lfs
+git lfs pull
+source ~/ros2_env/env.zsh
+cd app
+colcon build --symlink-install
+source install/setup.zsh
+```
+
+| Package | Content |
+|---|---|
+| `spiderbob_description` | URDF, meshes and RViz display |
+| `spiderbob_kinematics` | Rust inverse kinematics, tripod gait and ROS 2 node |
+
+With Nushell, the ROS environment is loaded at startup: use `ros-source` instead of `source install/setup.zsh`.
+
+---
+
+## Commands
+
+```zsh
+ros2 launch spiderbob_description display.launch.xml
+ros2 launch spiderbob_kinematics gait.launch.xml
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p speed:=0.2 -p turn:=0.8
+cd app/src/spiderbob_kinematics && cargo test --release
+```
+
+1. RViz with a slider for each joint.
+2. RViz with the robot walking from `/cmd_vel`.
+3. Drive with the keyboard, in a second terminal.
+4. Run the kinematics tests.
 
 ---
 
@@ -98,7 +139,7 @@ I can now make a list of the hardware I'll need for the next steps:
 | 3× USB-C data cables, 10 Gbps         | [UGREEN USB-C to USB-C, 240 W](https://www.amazon.fr/dp/B0GZMCN439) — 1 m for the camera, 2 m for the U2D2 and the LiDAR.                                                                                                                                                                       |                      €33.47 | Yes        |
 | 1× Onboard computer                   | [NVIDIA Jetson Orin Nano Super Developer Kit, 8 GB](https://fr.rs-online.com/web/p/modules-de-developpement-pour-processeurs/2647384), new or used.                                                                                                                                             |                   ~€450–500 | No         |
 | 1× NVMe SSD                           | M.2 2280, 256–512 GB, for Ubuntu and ROS 2.                                                                                                                                                                                                                                                     |                     ~€30–40 | No         |
-| 1× Battery                            | Custom 10.8 V pack (9 Sub-C NiMH or Li-ion 3S with BMS, ≤ 210 × 48 × 25 mm, XT60), quotes requested from French battery assemblers.                                                                                                                                                             |                    ~€50–100 | No         |
+| 1× Battery                            | Custom 10.8 V NiMH pack from La Boîte à Piles, 9 Panasonic Sub-C cells, ≤ 210 × 48 × 25 mm, XT60.                                                                                                                                                                                               |                        ~€75 | No         |
 | 1× Battery charger                    | [Gens Ace iMars S100](https://www.amazon.fr/GensAce-Balance-Chargeur-connecteur-batteries/dp/B0DKSC3ZKJ) — 100 W, NiMH and lithium, XT60.                                                                                                                                                       |                        ~€58 | No         |
 | 1× Main fuse and holder               | [PNGKNYOCN XT60 extension with blade-fuse holder](https://www.amazon.fr/PNGKNYOCN-dextension-batterie-dalimentation-portable/dp/B0CGQZ1L4F) — 15 A fuse right after the battery.                                                                                                                |                         ~€9 | Yes        |
 | 1× XT60 Y splitter                    | [XT60 Y, 1 male to 2 female, ×2](https://www.amazon.fr/connecteurs-parall%C3%A8les-extension-r%C3%A9partiteur-multirotors/dp/B0BL6XLKCK) — splits the servo and computer branches.                                                                                                              |                        ~€13 | Yes        |
@@ -107,7 +148,7 @@ I can now make a list of the hardware I'll need for the next steps:
 | 1× Computer power switch              | Inline switch, ≥ 5 A, on the computer branch.                                                                                                                                                                                                                                                   |                         ~€5 | No         |
 | 1× Step-up converter                  | [DFRobot DFR0946 buck-boost — Gotronic](https://www.gotronic.fr/art-regulateur-1-a-33-vcc-dfr0946-35165.htm) — set to 19 V for the Jetson, screw terminals.                                                                                                                                     |                      €10.70 | Yes         |
 | 1× Jetson power cable                 | 5.5 × 2.5 mm male barrel plug with screw terminal, on the converter output.                                                                                                                                                                                                                     |                         ~€5 | No         |
-| **PROVISIONAL TOTAL**                 | **Excluding shipping**                                                                                                                                                                                                                                                                          | **~€2,479–2,589 estimated** |            |
+| **PROVISIONAL TOTAL**                 | **Excluding shipping**                                                                                                                                                                                                                                                                          | **~€2,504–2,564 estimated** |            |
 
 #### Dimensions and 3D Models
 
@@ -320,3 +361,21 @@ The power supply I bought was really bad: its voltage was too high and I broke 1
 I'm still waiting for my Dynamixel cables from MYBOTSHOP, not shipped yet.
 
 The next steps are to keep learning electronics with my courses, and SLAM with a certification.
+
+### 12/11/2026
+
+I got my Udemy SLAM certification: [ROS 2 Nav2 with SLAM and Navigation](https://www.udemy.com/certificate/UC-766143d5-5139-484d-b022-52f512f77194/).
+
+For the battery, I decided to go with NiMH: it's safer and more reliable for this project. La Boîte à Piles will build a custom 10.8 V pack with Panasonic Sub-C cells, and I'm waiting for their quote. I'm also still waiting for my 100 mm TTL cables.
+
+The 9 remaining servos arrived, so I assembled the whole robot. It stands on its own, even without power:
+
+![SpiderBob assembled, legs stretched out](schemas/schema8.jpg)
+![SpiderBob standing, front view](schemas/schema9.jpg)
+![SpiderBob standing, three-quarter view](schemas/schema10.jpg)
+![SpiderBob from above, with the PCB in the middle](schemas/schema11.jpg)
+![SpiderBob from the back, PCB and XT60 input](schemas/schema12.jpg)
+
+While waiting for the cables and the battery, I coded the kinematics in Rust. For each leg, the code finds the 3 servo angles that put the foot where I want it. The legs walk in two groups of three, and each foot stays in its own zone so the legs never touch. I can already drive the robot with my keyboard in RViz.
+
+![SpiderBob tripod gait: forward, backward, strafe, diagonals and turns at different speeds](schemas/schema13.gif)

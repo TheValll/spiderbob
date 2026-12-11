@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>URDF description of the SpiderBob hexapod (18 Dynamixel XL430, RealSense D435i, RPLIDAR C1)</description>
   <maintainer email="contact@valentin-massonniere.ch">TheValll</maintainer>
-  <license>TODO: License declaration</license>
+  <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

@@ -1,0 +1,13 @@
+[package]
+name = "spiderbob_kinematics"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+rclrs = "0.8"
+ros-env = "0.3"
+
+[[bin]]
+name = "gait_node"
+path = "src/main.rs"
